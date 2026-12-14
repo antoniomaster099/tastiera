@@ -22,7 +22,7 @@ void setup() {
   /*  for(int i=0;i<4;i++){
     pinMode(led[i],OUTPUT);
   }
-  for(int i=0;i<8;i++){
+  for(int i=0;i<7;i++){
     pinMode(pulsanti[i],INPUT_PULLUP);
   }
   */
