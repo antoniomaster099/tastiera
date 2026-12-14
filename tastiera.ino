@@ -59,7 +59,7 @@ void controllapulsanti(){
 
   
   if(digitalRead(pulsanti[0])==LOW){
-    tone(buzzer,293);
+    tone(buzzer,261);
   }
 
   else if(digitalRead(pulsanti[1])==LOW){
