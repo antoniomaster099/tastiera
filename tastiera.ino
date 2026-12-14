@@ -11,13 +11,21 @@ int conta=0;
 
 void setup() {
 
+
   pinMode(buzzer,OUTPUT);
   pinMode(buzzermetronomo,OUTPUT);
-
+ //per quelli che verranno se si vuole usare tutte e 7 le note il codice cambia togli i commenti
   for(int i=0;i<4;i++){
     pinMode(pulsanti[i],INPUT_PULLUP);
     pinMode(led[i],OUTPUT);
   }
+  /*  for(int i=0;i<4;i++){
+    pinMode(led[i],OUTPUT);
+  }
+  for(int i=0;i<8;i++){
+    pinMode(pulsanti[i],INPUT_PULLUP);
+  }
+  */
 
 }
 
@@ -66,6 +74,18 @@ void controllapulsanti(){
     tone(buzzer,349);
   }
 
+/*
+  else if(digitalRead(pulsanti[4])==LOW){
+    tone(buzzer,392);
+  }
+    else if(digitalRead(pulsanti[3])==LOW){
+    tone(buzzer,440);
+  }
+    else if(digitalRead(pulsanti[3])==LOW){
+    tone(buzzer,494);
+  }
+
+*/
   else{
     noTone(buzzer);
   }
