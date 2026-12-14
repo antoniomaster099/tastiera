@@ -1,0 +1,78 @@
+unsigned long tempoPrecedente = 0;
+const unsigned long intervallo = 500;
+bool statoMetronomo=false;
+int pulsanti[]={13,12,11,10};
+int led[]={9,8,7,6};
+
+int buzzer=3;
+int buzzermetronomo=2;
+
+int conta=0;
+
+void setup() {
+
+  pinMode(buzzer,OUTPUT);
+  pinMode(buzzermetronomo,OUTPUT);
+
+  for(int i=0;i<4;i++){
+    pinMode(pulsanti[i],INPUT_PULLUP);
+    pinMode(led[i],OUTPUT);
+  }
+
+}
+
+void metronomo() {
+
+
+  if (millis() - tempoPrecedente >= intervallo) {
+
+    tempoPrecedente = millis();
+
+    statoMetronomo = !statoMetronomo;
+
+    digitalWrite(buzzermetronomo, statoMetronomo);
+    digitalWrite(led[conta], statoMetronomo);
+
+    if (statoMetronomo == false) {
+
+      conta++;
+
+      if (conta == 4) {
+        conta = 0;
+      }
+
+    }
+
+  }
+
+}
+
+void controllapulsanti(){
+
+  
+  if(digitalRead(pulsanti[0])==LOW){
+    tone(buzzer,293);
+  }
+
+  else if(digitalRead(pulsanti[1])==LOW){
+    tone(buzzer,293);
+  }
+
+  else if(digitalRead(pulsanti[2])==LOW){
+    tone(buzzer,329);
+  }
+
+  else if(digitalRead(pulsanti[3])==LOW){
+    tone(buzzer,349);
+  }
+
+  else{
+    noTone(buzzer);
+  }
+
+}
+void loop() {
+  metronomo();
+  controllapulsanti();
+
+}
